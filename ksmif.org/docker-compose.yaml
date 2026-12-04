@@ -51,6 +51,12 @@ services:
       - "3000:3000"
       - "5173:5173"
 
+  cloudflare:
+    image: cloudflare/cloudflared:latest
+    profiles: ["manual"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TOKEN}
+
   # woodpecker-server:
   #   image: woodpeckerci/woodpecker-server:v3
   #   ports:
